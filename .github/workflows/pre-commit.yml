@@ -1,0 +1,14 @@
+name: pre-commit
+on:
+  pull_request: {}
+  workflow_dispatch: {}
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Run the hooks on all files
+        run: pipx run pre-commit==4.7.0 run --all-files --show-diff-on-failure

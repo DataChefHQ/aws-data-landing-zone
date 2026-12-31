@@ -1,0 +1,7 @@
+# Husky runs these hooks on every commit (.husky/pre-commit) and CI runs them on every pull request.
+# TypeScript is linted by `npm run eslint` in the same husky hook and in the build workflow.
+repos:
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck

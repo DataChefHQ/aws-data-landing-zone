@@ -13,9 +13,13 @@ husky install
 cd docs && npm install
 ```
 
+Install [pre-commit](https://pre-commit.com/#install) as well, so that ShellCheck runs on the shell scripts you change.
+Do not run `pre-commit install`: husky calls it for you.
+
 Husky runs following command **before committing** to check if your changed code passes the linter, prettier, tsc, 
 jsii compilation checks and tests:
 ```
+pre-commit run
 npm run eslint
 npm run default
 npm run build

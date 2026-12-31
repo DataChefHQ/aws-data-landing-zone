@@ -8,7 +8,7 @@ const project = new awscdk.AwsCdkConstructLibrary({
   defaultReleaseBranch: 'main',
   constructsVersion: '10.8.1',
   cdkVersionPinning: false,
-  projenVersion: '^0.104.5',
+  projenVersion: '^0.104.31',
   bumpPackage: 'commit-and-tag-version@^13.2.2',
   jsiiVersion: '^6.0.18',
   // Keep TypeScript aligned with the compiler supported by jsii and ts-jest.
@@ -190,6 +190,23 @@ project.gitignore.addPatterns('.vscode/');
 
 project.tasks.tryFind('docgen')?.exec('bash post-docgen.sh');
 
+// Compare the public API against the last release using this repository's own aws-cdk-lib. `jsii-diff npm:<package>`
+// installs the newest aws-cdk-lib next to the release, so every CDK release that changes an inherited method fails CI.
+// Extracting the release inside node_modules makes it resolve the aws-cdk-lib version installed there.
+const compatBaseline = 'node_modules/.compat-baseline';
+project.tasks.tryFind('compat')!.reset([
+  `rm -rf ${compatBaseline}`,
+  `mkdir -p ${compatBaseline}`,
+  `npm pack --silent --pack-destination ${compatBaseline} ${project.package.packageName}@latest`,
+  `tar -xzf ${compatBaseline}/*.tgz -C ${compatBaseline}`,
+  `jsii-diff ${compatBaseline}/package . -k --ignore-file .compatignore`,
+].join(' && '));
+
+// GitHub blocks pull_request_target on public repositories by default. Reading the PR title only needs pull_request.
+project.tryFindObjectFile('.github/workflows/pull-request-lint.yml')?.patch(
+  JsonPatch.move('/on/pull_request_target', '/on/pull_request'),
+);
+
 const ghReleaseWorkflow = project.tryFindObjectFile('.github/workflows/release.yml');
 ghReleaseWorkflow?.patch(JsonPatch.add('/on/push/paths-ignore', ['docs/**']));
 
@@ -202,6 +219,12 @@ project.tryFindObjectFile('.github/workflows/upgrade-main.yml')?.patch(JsonPatch
   'git add .',
   'git diff --staged --patch --exit-code > repo.patch || echo "patch_created=true" >> "$GITHUB_OUTPUT"',
 ].join('\n')));
+project.tryFindObjectFile('.github/workflows/self-mutation.yml')?.patch(
+  JsonPatch.replace('/jobs/check/steps/0/run', [
+    'has_patch=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?name=repo.patch" --jq \'.total_count > 0\')',
+    'echo "has_patch=$has_patch" >> "$GITHUB_OUTPUT"',
+  ].join('\n')),
+);
 ghReleaseWorkflow?.patch(
   JsonPatch.replace('/jobs/release/steps/5/run', [
     'TAG=$(cat dist/releasetag.txt)',

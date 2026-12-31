@@ -1,6 +1,10 @@
 #!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
 
+if command -v pre-commit >/dev/null; then
+  pre-commit run
+else
+  echo "pre-commit is not installed, skipping its hooks (CI runs them). See CONTRIBUTING.MD."
+fi
 npm run eslint
 npm run default
 npm run build

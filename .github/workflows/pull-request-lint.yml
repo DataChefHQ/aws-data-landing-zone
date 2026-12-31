@@ -2,7 +2,8 @@
 
 name: pull-request-lint
 on:
-  pull_request_target:
+  merge_group: {}
+  pull_request:
     types:
       - labeled
       - opened
@@ -10,7 +11,6 @@ on:
       - reopened
       - ready_for_review
       - edited
-  merge_group: {}
 jobs:
   validate:
     name: Validate PR title
@@ -31,3 +31,16 @@ jobs:
             ci
             chore
           requireScope: false
+  pull-request-lint:
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions: {}
+    if: always()
+    steps:
+      - name: validate result
+        id: validate_result
+        run: echo ${{ needs.validate.result }}
+      - name: Set status based on pull request checks
+        id: set_status_based_on_pull_request_checks
+        if: ${{ (needs.validate.result != 'success' && needs.validate.result != 'skipped') }}
+        run: exit 1
