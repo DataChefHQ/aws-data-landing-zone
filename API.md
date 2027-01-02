@@ -4,6 +4,8 @@
 
 ### AuditGlobalStack <a name="AuditGlobalStack" id="aws-data-landing-zone.AuditGlobalStack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.AuditGlobalStack.Initializer"></a>
 
 ```typescript
@@ -1143,6 +1145,8 @@ public readonly accountName: string;
 
 ### AuditRegionalStack <a name="AuditRegionalStack" id="aws-data-landing-zone.AuditRegionalStack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.AuditRegionalStack.Initializer"></a>
 
 ```typescript
@@ -2268,6 +2272,8 @@ public readonly accountName: string;
 
 ### DlzAccountBudgets <a name="DlzAccountBudgets" id="aws-data-landing-zone.DlzAccountBudgets"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Per-account budgets (filtered by `LinkedAccount`) and optional per-cost-center roll-ups.
 
 Composes the `DlzBudget` primitive.
@@ -2421,6 +2427,8 @@ The tree node.
 
 ### DlzCostAnomalyDetection <a name="DlzCostAnomalyDetection" id="aws-data-landing-zone.DlzCostAnomalyDetection"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Cost Anomaly Detection.
 
 One `CfnAnomalyMonitor` + `CfnAnomalySubscription` per
@@ -2568,6 +2576,8 @@ The tree node.
 
 
 ### DlzDataExport <a name="DlzDataExport" id="aws-data-landing-zone.DlzDataExport"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 BCM rejects duplicate export names on Replacement, so the Lambda owns the lifecycle and falls back to delete-then-create when `UpdateExport` can't apply a change in place.
 
@@ -2763,6 +2773,8 @@ public readonly resolvedExportName: string;
 
 ### DlzDataExportsAthena <a name="DlzDataExportsAthena" id="aws-data-landing-zone.DlzDataExportsAthena"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Athena workgroup + query-results bucket for the FinOps data plane.
 
 Without it, the
@@ -2948,6 +2960,8 @@ public readonly workgroupName: string;
 
 
 ### DlzDataExportsDataPlane <a name="DlzDataExportsDataPlane" id="aws-data-landing-zone.DlzDataExportsDataPlane"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 One shared S3 bucket and one shared Glue database hold every configured export.
 
@@ -3167,6 +3181,8 @@ public readonly athena: DlzDataExportsAthena;
 
 ### DlzDataExportsTagActivation <a name="DlzDataExportsTagActivation" id="aws-data-landing-zone.DlzDataExportsTagActivation"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 Activates Cost Allocation Tags via `ce:UpdateCostAllocationTagsStatus`.
 
 Idempotent;
@@ -3315,6 +3331,8 @@ The tree node.
 
 
 ### DlzStack <a name="DlzStack" id="aws-data-landing-zone.DlzStack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.DlzStack.Initializer"></a>
 
@@ -4440,6 +4458,8 @@ public readonly accountName: string;
 
 
 ### FinOpsGlobalStack <a name="FinOpsGlobalStack" id="aws-data-landing-zone.FinOpsGlobalStack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 Wave-ordered before the management wave so the bucket exists when BCM creates exports.
 
@@ -5575,7 +5595,7 @@ public readonly accountName: string;
 
 ### GuardDutyDelegatedAdmin <a name="GuardDutyDelegatedAdmin" id="aws-data-landing-zone.GuardDutyDelegatedAdmin"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Designates an account as the GuardDuty delegated administrator for the organization.
 
@@ -5739,7 +5759,7 @@ public readonly reportResource: ReportResource;
 
 ### GuardDutyMemberFeatures <a name="GuardDutyMemberFeatures" id="aws-data-landing-zone.GuardDutyMemberFeatures"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Configures GuardDuty features on specific member accounts from the delegated admin account.
 
@@ -5902,7 +5922,7 @@ public readonly reportResource: ReportResource;
 
 ### GuardDutyOrgConfig <a name="GuardDutyOrgConfig" id="aws-data-landing-zone.GuardDutyOrgConfig"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Configures GuardDuty organization-level settings from the delegated admin account.
 
@@ -6066,7 +6086,7 @@ public readonly reportResource: ReportResource;
 
 ### IamAccountAlias <a name="IamAccountAlias" id="aws-data-landing-zone.IamAccountAlias"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Set the IAM Account Alias.
 
@@ -6225,6 +6245,8 @@ public readonly reportResource: ReportResource;
 
 ### IamIdentityCenterGroup <a name="IamIdentityCenterGroup" id="aws-data-landing-zone.IamIdentityCenterGroup"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable
+
 A group of users in the IAM Identity Center.
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.IamIdentityCenterGroup.Initializer"></a>
@@ -6373,7 +6395,7 @@ public readonly groupId: string;
 
 ### IamPasswordPolicy <a name="IamPasswordPolicy" id="aws-data-landing-zone.IamPasswordPolicy"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Set the IAM Password Policy.
 
@@ -6522,6 +6544,8 @@ public readonly reportResource: ReportResource;
 
 
 ### IdentityStoreUser <a name="IdentityStoreUser" id="aws-data-landing-zone.IdentityStoreUser"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable
 
 A user in the IAM Identity Center.
 
@@ -6679,6 +6703,8 @@ public readonly userId: string;
 
 
 ### LogGlobalStack <a name="LogGlobalStack" id="aws-data-landing-zone.LogGlobalStack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.LogGlobalStack.Initializer"></a>
 
@@ -7805,6 +7831,8 @@ public readonly accountName: string;
 
 ### LogRegionalStack <a name="LogRegionalStack" id="aws-data-landing-zone.LogRegionalStack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.LogRegionalStack.Initializer"></a>
 
 ```typescript
@@ -8930,7 +8958,7 @@ public readonly accountName: string;
 
 ### MacieDelegatedAdmin <a name="MacieDelegatedAdmin" id="aws-data-landing-zone.MacieDelegatedAdmin"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Designates an account as the Macie delegated administrator for the organization.
 
@@ -9094,7 +9122,7 @@ public readonly reportResource: ReportResource;
 
 ### MacieMembers <a name="MacieMembers" id="aws-data-landing-zone.MacieMembers"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Manages Macie member account enrollment from the delegated admin account. Enrolls and disenrolls member accounts as needed.
 
@@ -9255,7 +9283,7 @@ public readonly reportResource: ReportResource;
 
 ### MacieOrgConfig <a name="MacieOrgConfig" id="aws-data-landing-zone.MacieOrgConfig"></a>
 
-- *Implements:* <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
+- *Implements:* constructs.IConstruct, constructs.IDependable, <a href="#aws-data-landing-zone.IReportResource">IReportResource</a>
 
 Configures Macie organization-level settings from the delegated admin account. Enables the Macie session and configures auto-enable for new member accounts.
 
@@ -9415,6 +9443,8 @@ public readonly reportResource: ReportResource;
 
 
 ### ManagementDataExportsStack <a name="ManagementDataExportsStack" id="aws-data-landing-zone.ManagementDataExportsStack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 BCM Data Exports is us-east-1-only;
 
@@ -10552,6 +10582,8 @@ public readonly accountName: string;
 
 ### ManagementGlobalIamIdentityCenterStack <a name="ManagementGlobalIamIdentityCenterStack" id="aws-data-landing-zone.ManagementGlobalIamIdentityCenterStack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.ManagementGlobalIamIdentityCenterStack.Initializer"></a>
 
 ```typescript
@@ -11683,6 +11715,8 @@ public readonly accountName: string;
 
 
 ### ManagementGlobalStack <a name="ManagementGlobalStack" id="aws-data-landing-zone.ManagementGlobalStack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.ManagementGlobalStack.Initializer"></a>
 
@@ -12878,6 +12912,8 @@ public readonly accountName: string;
 
 ### WorkloadGlobalDataServicesPhase1Stack <a name="WorkloadGlobalDataServicesPhase1Stack" id="aws-data-landing-zone.WorkloadGlobalDataServicesPhase1Stack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadGlobalDataServicesPhase1Stack.Initializer"></a>
 
 ```typescript
@@ -14002,6 +14038,8 @@ public readonly accountName: string;
 
 
 ### WorkloadGlobalNetworkConnectionsPhase1Stack <a name="WorkloadGlobalNetworkConnectionsPhase1Stack" id="aws-data-landing-zone.WorkloadGlobalNetworkConnectionsPhase1Stack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadGlobalNetworkConnectionsPhase1Stack.Initializer"></a>
 
@@ -15154,6 +15192,8 @@ public readonly accountName: string;
 
 ### WorkloadGlobalNetworkConnectionsPhase2Stack <a name="WorkloadGlobalNetworkConnectionsPhase2Stack" id="aws-data-landing-zone.WorkloadGlobalNetworkConnectionsPhase2Stack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadGlobalNetworkConnectionsPhase2Stack.Initializer"></a>
 
 ```typescript
@@ -16285,6 +16325,8 @@ public readonly accountName: string;
 
 
 ### WorkloadGlobalNetworkConnectionsPhase3Stack <a name="WorkloadGlobalNetworkConnectionsPhase3Stack" id="aws-data-landing-zone.WorkloadGlobalNetworkConnectionsPhase3Stack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadGlobalNetworkConnectionsPhase3Stack.Initializer"></a>
 
@@ -17418,6 +17460,8 @@ public readonly accountName: string;
 
 ### WorkloadGlobalStack <a name="WorkloadGlobalStack" id="aws-data-landing-zone.WorkloadGlobalStack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadGlobalStack.Initializer"></a>
 
 ```typescript
@@ -18550,6 +18594,8 @@ public readonly accountName: string;
 
 ### WorkloadRegionalDataServicesPhase1Stack <a name="WorkloadRegionalDataServicesPhase1Stack" id="aws-data-landing-zone.WorkloadRegionalDataServicesPhase1Stack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadRegionalDataServicesPhase1Stack.Initializer"></a>
 
 ```typescript
@@ -19674,6 +19720,8 @@ public readonly accountName: string;
 
 
 ### WorkloadRegionalNetworkConnectionsPhase2Stack <a name="WorkloadRegionalNetworkConnectionsPhase2Stack" id="aws-data-landing-zone.WorkloadRegionalNetworkConnectionsPhase2Stack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadRegionalNetworkConnectionsPhase2Stack.Initializer"></a>
 
@@ -20807,6 +20855,8 @@ public readonly accountName: string;
 
 ### WorkloadRegionalNetworkConnectionsPhase3Stack <a name="WorkloadRegionalNetworkConnectionsPhase3Stack" id="aws-data-landing-zone.WorkloadRegionalNetworkConnectionsPhase3Stack"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
+
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadRegionalNetworkConnectionsPhase3Stack.Initializer"></a>
 
 ```typescript
@@ -21938,6 +21988,8 @@ public readonly accountName: string;
 
 
 ### WorkloadRegionalStack <a name="WorkloadRegionalStack" id="aws-data-landing-zone.WorkloadRegionalStack"></a>
+
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.ITaggable, cdk-express-pipeline.IExpressStack
 
 #### Initializers <a name="Initializers" id="aws-data-landing-zone.WorkloadRegionalStack.Initializer"></a>
 
@@ -25215,7 +25267,7 @@ const dlzDataExportProps: DlzDataExportProps = { ... }
 | <code><a href="#aws-data-landing-zone.DlzDataExportProps.property.destinationBucketArn">destinationBucketArn</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#aws-data-landing-zone.DlzDataExportProps.property.destinationBucketOwnerAccountId">destinationBucketOwnerAccountId</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#aws-data-landing-zone.DlzDataExportProps.property.destinationBucketRegion">destinationBucketRegion</a></code> | <code>string</code> | *No description.* |
-| <code><a href="#aws-data-landing-zone.DlzDataExportProps.property.entry">entry</a></code> | <code><a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a> \| <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> \| <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> \| <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a></code> | *No description.* |
+| <code><a href="#aws-data-landing-zone.DlzDataExportProps.property.entry">entry</a></code> | <code><a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a> \| <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> \| <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> \| <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a></code> | *No description.* |
 | <code><a href="#aws-data-landing-zone.DlzDataExportProps.property.entryId">entryId</a></code> | <code>string</code> | *No description.* |
 
 ---
@@ -25253,10 +25305,10 @@ public readonly destinationBucketRegion: string;
 ##### `entry`<sup>Required</sup> <a name="entry" id="aws-data-landing-zone.DlzDataExportProps.property.entry"></a>
 
 ```typescript
-public readonly entry: DlzStandardCur20Export | DlzFocus12Export | DlzCorExport | DlzCarbonEmissionsExport;
+public readonly entry: DlzCarbonEmissionsExport | DlzCorExport | DlzFocus12Export | DlzStandardCur20Export;
 ```
 
-- *Type:* <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a> | <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> | <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> | <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a>
+- *Type:* <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a> | <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> | <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> | <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a>
 
 ---
 
@@ -25652,7 +25704,7 @@ const dlzDataExportsDataPlaneProps: DlzDataExportsDataPlaneProps = { ... }
 | --- | --- | --- |
 | <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneProps.property.bucketNamePrefix">bucketNamePrefix</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneProps.property.destinationRegion">destinationRegion</a></code> | <code>string</code> | *No description.* |
-| <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneProps.property.exports">exports</a></code> | <code>{[ key: string ]: <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a> \| <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> \| <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> \| <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a>}</code> | *No description.* |
+| <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneProps.property.exports">exports</a></code> | <code>{[ key: string ]: <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a> \| <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> \| <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> \| <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a>}</code> | *No description.* |
 | <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneProps.property.managementAccountId">managementAccountId</a></code> | <code>string</code> | *No description.* |
 | <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneProps.property.dataPlaneConfig">dataPlaneConfig</a></code> | <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneConfig">DlzDataExportsDataPlaneConfig</a></code> | *No description.* |
 
@@ -25681,10 +25733,10 @@ public readonly destinationRegion: string;
 ##### `exports`<sup>Required</sup> <a name="exports" id="aws-data-landing-zone.DlzDataExportsDataPlaneProps.property.exports"></a>
 
 ```typescript
-public readonly exports: {[ key: string ]: DlzStandardCur20Export | DlzFocus12Export | DlzCorExport | DlzCarbonEmissionsExport};
+public readonly exports: {[ key: string ]: DlzCarbonEmissionsExport | DlzCorExport | DlzFocus12Export | DlzStandardCur20Export};
 ```
 
-- *Type:* {[ key: string ]: <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a> | <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> | <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> | <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a>}
+- *Type:* {[ key: string ]: <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a> | <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> | <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> | <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a>}
 
 ---
 
@@ -25787,7 +25839,7 @@ const dlzDataExportsProps: DlzDataExportsProps = { ... }
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#aws-data-landing-zone.DlzDataExportsProps.property.exports">exports</a></code> | <code>{[ key: string ]: <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a> \| <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> \| <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> \| <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a>}</code> | Keyed map of exports. |
+| <code><a href="#aws-data-landing-zone.DlzDataExportsProps.property.exports">exports</a></code> | <code>{[ key: string ]: <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a> \| <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> \| <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> \| <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a>}</code> | Keyed map of exports. |
 | <code><a href="#aws-data-landing-zone.DlzDataExportsProps.property.activateCostAllocationTags">activateCostAllocationTags</a></code> | <code>boolean</code> | One-shot org-wide toggle; |
 | <code><a href="#aws-data-landing-zone.DlzDataExportsProps.property.bucketNamePrefix">bucketNamePrefix</a></code> | <code>string</code> | Bucket name is `{prefix}-{finOpsAccountId}-{destinationRegion}`. |
 | <code><a href="#aws-data-landing-zone.DlzDataExportsProps.property.dataPlaneConfig">dataPlaneConfig</a></code> | <code><a href="#aws-data-landing-zone.DlzDataExportsDataPlaneConfig">DlzDataExportsDataPlaneConfig</a></code> | *No description.* |
@@ -25798,10 +25850,10 @@ const dlzDataExportsProps: DlzDataExportsProps = { ... }
 ##### `exports`<sup>Required</sup> <a name="exports" id="aws-data-landing-zone.DlzDataExportsProps.property.exports"></a>
 
 ```typescript
-public readonly exports: {[ key: string ]: DlzStandardCur20Export | DlzFocus12Export | DlzCorExport | DlzCarbonEmissionsExport};
+public readonly exports: {[ key: string ]: DlzCarbonEmissionsExport | DlzCorExport | DlzFocus12Export | DlzStandardCur20Export};
 ```
 
-- *Type:* {[ key: string ]: <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a> | <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> | <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> | <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a>}
+- *Type:* {[ key: string ]: <a href="#aws-data-landing-zone.DlzCarbonEmissionsExport">DlzCarbonEmissionsExport</a> | <a href="#aws-data-landing-zone.DlzCorExport">DlzCorExport</a> | <a href="#aws-data-landing-zone.DlzFocus12Export">DlzFocus12Export</a> | <a href="#aws-data-landing-zone.DlzStandardCur20Export">DlzStandardCur20Export</a>}
 
 Keyed map of exports.
 
@@ -26993,7 +27045,7 @@ public readonly crossAccountVersion: number;
 
 OPTIONAL - Version for cross-account data sharing.
 
-Defaults to `4`. Read more {@link https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account.html here}.
+Defaults to `4`. Read more {@link https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account.html | here}.
 
 ---
 
@@ -35206,7 +35258,7 @@ Ignore this parameter, it is used to force a consistent interface across TS and 
 
 | **Name** | **Type** | **Description** |
 | --- | --- | --- |
-| <code><a href="#aws-data-landing-zone.IDlzControlTowerControl.property.controlFriendlyName">controlFriendlyName</a></code> | <code><a href="#aws-data-landing-zone.DlzControlTowerStandardControls">DlzControlTowerStandardControls</a> \| <a href="#aws-data-landing-zone.DlzControlTowerSpecializedControls">DlzControlTowerSpecializedControls</a></code> | The short name of the control, example: AWS-GR_ENCRYPTED_VOLUMES. |
+| <code><a href="#aws-data-landing-zone.IDlzControlTowerControl.property.controlFriendlyName">controlFriendlyName</a></code> | <code><a href="#aws-data-landing-zone.DlzControlTowerSpecializedControls">DlzControlTowerSpecializedControls</a> \| <a href="#aws-data-landing-zone.DlzControlTowerStandardControls">DlzControlTowerStandardControls</a></code> | The short name of the control, example: AWS-GR_ENCRYPTED_VOLUMES. |
 | <code><a href="#aws-data-landing-zone.IDlzControlTowerControl.property.controlIdName">controlIdName</a></code> | <code><a href="#aws-data-landing-zone.DlzControlTowerControlIdNameProps">DlzControlTowerControlIdNameProps</a></code> | The control ID name used to construct the controlIdentifier, example: AWS-GR_ENCRYPTED_VOLUMES This can differ from the controlFriendlyName for newer controls. |
 | <code><a href="#aws-data-landing-zone.IDlzControlTowerControl.property.description">description</a></code> | <code>string</code> | Description of the control. |
 | <code><a href="#aws-data-landing-zone.IDlzControlTowerControl.property.externalLink">externalLink</a></code> | <code>string</code> | External link to the control documentation. |
@@ -35218,10 +35270,10 @@ Ignore this parameter, it is used to force a consistent interface across TS and 
 ##### `controlFriendlyName`<sup>Required</sup> <a name="controlFriendlyName" id="aws-data-landing-zone.IDlzControlTowerControl.property.controlFriendlyName"></a>
 
 ```typescript
-public readonly controlFriendlyName: DlzControlTowerStandardControls | DlzControlTowerSpecializedControls;
+public readonly controlFriendlyName: DlzControlTowerSpecializedControls | DlzControlTowerStandardControls;
 ```
 
-- *Type:* <a href="#aws-data-landing-zone.DlzControlTowerStandardControls">DlzControlTowerStandardControls</a> | <a href="#aws-data-landing-zone.DlzControlTowerSpecializedControls">DlzControlTowerSpecializedControls</a>
+- *Type:* <a href="#aws-data-landing-zone.DlzControlTowerSpecializedControls">DlzControlTowerSpecializedControls</a> | <a href="#aws-data-landing-zone.DlzControlTowerStandardControls">DlzControlTowerStandardControls</a>
 
 The short name of the control, example: AWS-GR_ENCRYPTED_VOLUMES.
 
